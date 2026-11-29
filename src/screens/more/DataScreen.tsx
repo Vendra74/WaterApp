@@ -8,6 +8,9 @@ import { Card } from '@/ui/components/Card';
 import { Banner, Toggle } from '@/ui/components/Fields';
 import { useAppStore } from '@/state/appStore';
 import { deleteAllLocalData, exportAllData } from '@/services/export/dataExport';
+import { pickBackupFile, restoreBackup, shareBackupFile } from '@/services/export/backup';
+import { summarizeBackup } from '@/domain/backup/format';
+import { formatISODate } from '@/i18n/format';
 import { deleteRemoteData } from '@/services/sync/careService';
 import { loadDemoData } from '@/services/demo/demoData';
 import { hasAiConsent, isPrescriptionReadingAvailable, setAiConsent } from '@/services/ai/prescriptionReader';
@@ -39,6 +42,42 @@ export function DataScreen() {
     } catch (e) {
       setMsg(d.exportFailed(e instanceof Error ? e.message : String(e)));
     }
+  };
+
+  const backup = async () => {
+    try {
+      await shareBackupFile();
+      setMsg(d.backupDone);
+    } catch (e) {
+      setMsg(d.backupFailed(e instanceof Error ? e.message : String(e)));
+    }
+  };
+
+  const restore = async () => {
+    const picked = await pickBackupFile();
+    if (!picked.ok) {
+      if (picked.reason === 'canceled') return;
+      setMsg(picked.reason === 'invalid_json' ? d.restoreInvalidJson : picked.reason === 'not_backup' ? d.restoreNotBackup : d.restoreNewerVersion);
+      return;
+    }
+    const sum = summarizeBackup(picked.backup);
+    const date = picked.backup.exportedAt ? formatISODate(picked.backup.exportedAt.slice(0, 10)) : '—';
+    Alert.alert(d.restoreTitle, d.restoreBody(sum.medications, sum.healthEvents, sum.attachments, sum.hydrationLogs, sum.contacts, date), [
+      { text: s.common.cancel, style: 'cancel' },
+      {
+        text: d.restoreConfirm,
+        onPress: async () => {
+          try {
+            const r = await restoreBackup(picked.backup);
+            await refresh();
+            await reschedule();
+            setMsg(d.restoreDone(r.medications, r.healthEvents, r.attachments));
+          } catch (e) {
+            setMsg(d.restoreFailed(e instanceof Error ? e.message : String(e)));
+          }
+        },
+      },
+    ]);
   };
 
   const deleteAll = () =>
@@ -82,6 +121,12 @@ export function DataScreen() {
           />
         </Card>
       ) : null}
+      <Card>
+        <AppText variant="heading">{d.backupTitle}</AppText>
+        <AppText>{d.backupIntro}</AppText>
+        <BigButton kind="secondary" icon="💾" label={d.backupButton} onPress={() => void backup()} />
+        <BigButton kind="secondary" compact label={d.restoreButton} onPress={() => void restore()} />
+      </Card>
       <BigButton kind="secondary" icon="⬇" label={d.export} onPress={() => void exportData()} />
       <BigButton kind="danger" label={d.deleteButton} onPress={deleteAll} />
       {demoMode ? (
