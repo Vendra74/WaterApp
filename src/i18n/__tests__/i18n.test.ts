@@ -34,7 +34,7 @@ describe('dicionários', () => {
   });
 
   it('nenhum texto em inglês ficou igual ao português por descuido (exceto os que são iguais mesmo)', () => {
-    const same = new Set(['common.ml', 'medicationForm.dose', 'assessment.fontNormal', 'prescription.fieldDose', 'nav.dose', 'common.item', 'common.medication', 'occurrenceStatus.taken', 'hydration.beverageSoup', 'help.emergencyNumber', 'medications.instructions', 'occurrence.instructions', 'profile.instructions', 'medicationForm.dateHint', 'medicationForm.routeOther', 'language.ptBR', 'language.en', 'doseUnits.dose.one', 'doseUnits.dose.many']);
+    const same = new Set(['common.ml', 'medicationForm.dose', 'assessment.fontNormal', 'prescription.fieldDose', 'nav.dose', 'common.item', 'common.medication', 'occurrenceStatus.taken', 'hydration.beverageSoup', 'help.emergencyNumber', 'medications.instructions', 'occurrence.instructions', 'profile.instructions', 'medicationForm.dateHint', 'medicationForm.routeOther', 'language.ptBR', 'language.en', 'doseUnits.dose.one', 'doseUnits.dose.many', 'records.summary.colDose']);
     const a = leaves(pt);
     const pick = (o: unknown, path: string) => path.split('.').reduce<unknown>((acc, k) => (acc as Record<string, unknown>)[k], o);
     for (const [path, type] of a) {
