@@ -34,3 +34,5 @@ export const DOC_AI_CONSENT = 'ai_consent';
 export const DOC_LANGUAGE = 'language';
 /** Chave da última resposta de notificação tratada (evita registrar duas vezes a mesma ação). */
 export const DOC_LAST_NOTIFICATION_RESPONSE = 'last_notification_response';
+/** Módulo “Minha saúde”: { enabled } ou ausente (= desligado). Ver `RecordsSettings`. */
+export const DOC_RECORDS_SETTINGS = 'records_settings';

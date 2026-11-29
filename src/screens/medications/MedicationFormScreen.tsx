@@ -23,7 +23,7 @@ function blank(): Medication {
   const now = new Date().toISOString();
   return {
     id: newId('m-'), name: '', presentation: '', doseAmount: '1', doseUnit: strings().medicationForm.defaultDoseUnit, route: 'oral', scheduleType: 'fixed_times', times: ['08:00'],
-    intervalHours: null, intervalAnchor: null, weekdays: [], intervalDays: null, startDate: null, endDate: null, instructions: '', photoUri: null, active: true, createdAt: now, updatedAt: now,
+    intervalHours: null, intervalAnchor: null, weekdays: [], intervalDays: null, startDate: null, endDate: null, instructions: '', photoUri: null, active: true, stopReason: '', createdAt: now, updatedAt: now,
   };
 }
 

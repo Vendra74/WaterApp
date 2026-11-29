@@ -5,7 +5,7 @@ import { enqueue } from './hydration';
 interface MedRow {
   id: string; name: string; presentation: string; dose_amount: string; dose_unit: string; route: string;
   schedule_type: string; times: string; interval_hours: number | null; interval_anchor: string | null; weekdays: string; interval_days: number | null;
-  start_date: string | null; end_date: string | null; instructions: string; photo_uri: string | null; active: number;
+  start_date: string | null; end_date: string | null; instructions: string; photo_uri: string | null; active: number; stop_reason: string | null;
   created_at: string; updated_at: string;
 }
 
@@ -27,6 +27,7 @@ const medFromRow = (r: MedRow): Medication => ({
   instructions: r.instructions,
   photoUri: r.photo_uri,
   active: r.active === 1,
+  stopReason: r.stop_reason ?? '',
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
@@ -38,16 +39,16 @@ export async function listMedications(db: DB): Promise<Medication[]> {
 
 export async function upsertMedication(db: DB, m: Medication): Promise<void> {
   await db.runAsync(
-    `INSERT INTO medications(id, name, presentation, dose_amount, dose_unit, route, schedule_type, times, interval_hours, interval_anchor, weekdays, interval_days, start_date, end_date, instructions, photo_uri, active, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO medications(id, name, presentation, dose_amount, dose_unit, route, schedule_type, times, interval_hours, interval_anchor, weekdays, interval_days, start_date, end_date, instructions, photo_uri, active, stop_reason, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET name=excluded.name, presentation=excluded.presentation, dose_amount=excluded.dose_amount, dose_unit=excluded.dose_unit,
        route=excluded.route, schedule_type=excluded.schedule_type, times=excluded.times, interval_hours=excluded.interval_hours, interval_anchor=excluded.interval_anchor,
        weekdays=excluded.weekdays, interval_days=excluded.interval_days, start_date=excluded.start_date, end_date=excluded.end_date, instructions=excluded.instructions, photo_uri=excluded.photo_uri,
-       active=excluded.active, updated_at=excluded.updated_at`,
+       active=excluded.active, stop_reason=excluded.stop_reason, updated_at=excluded.updated_at`,
     m.id, m.name, m.presentation, m.doseAmount, m.doseUnit, m.route, m.scheduleType, JSON.stringify(m.times), m.intervalHours, m.intervalAnchor,
-    JSON.stringify(m.weekdays), m.intervalDays, m.startDate, m.endDate, m.instructions, m.photoUri, m.active ? 1 : 0, m.createdAt, m.updatedAt,
+    JSON.stringify(m.weekdays), m.intervalDays, m.startDate, m.endDate, m.instructions, m.photoUri, m.active ? 1 : 0, m.stopReason, m.createdAt, m.updatedAt,
   );
-  await enqueue(db, 'medication', m.id, 'upsert', { ...m, photoUri: null }); // fotos não são enviadas ao servidor
+  await enqueue(db, 'medication', m.id, 'upsert', { ...m, photoUri: null, stopReason: '' }); // fotos e motivo da interrupção não são enviados ao servidor
 }
 
 export async function deleteMedication(db: DB, id: string): Promise<void> {
