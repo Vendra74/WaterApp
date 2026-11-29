@@ -4,6 +4,7 @@ import { getDb, wipeDatabase } from '@/data/db';
 import { listAllLogs } from '@/data/repositories/hydration';
 import { listMedications, listOccurrencesBetween } from '@/data/repositories/medications';
 import { listContacts } from '@/data/repositories/misc';
+import { listAllAttachments, listAllHealthEvents } from '@/data/repositories/records';
 import { DOC_HYDRATION_SETTINGS, DOC_PROFILE, getDocument } from '@/data/repositories/documents';
 import { cancelAllOwned } from '@/services/notifications/notificationService';
 import { APP_NAME } from '@/config/branding';
@@ -21,6 +22,9 @@ export async function exportAllData(): Promise<string> {
     medications: await listMedications(db),
     medicationOccurrences: await listOccurrencesBetween(db, '1970-01-01T00:00:00.000Z', '2999-01-01T00:00:00.000Z'),
     emergencyContacts: await listContacts(db),
+    // Módulo "Minha saúde": eventos (inclusive apagados, com deletedAt) e metadados dos anexos.
+    healthEvents: await listAllHealthEvents(db),
+    healthAttachments: await listAllAttachments(db),
   };
   const file = new File(Paths.cache, `${APP_NAME.toLowerCase()}-dados-${Date.now()}.json`);
   file.write(JSON.stringify(payload, null, 2));

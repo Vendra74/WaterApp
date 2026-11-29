@@ -147,6 +147,8 @@ export interface Medication {
   instructions: string; // instruções do profissional (inclui relação com refeições)
   photoUri: string | null;
   active: boolean;
+  /** Motivo da interrupção, anotado pela pessoa quando o uso termina (vai para o histórico de saúde). */
+  stopReason: string;
   createdAt: ISODateTime;
   updatedAt: ISODateTime;
 }
@@ -214,3 +216,58 @@ export interface EducationalContent {
   status: 'validated' | 'draft' | 'rejected';
   tags: string[];
 }
+
+// ---------------------------------------------------------------------------------------------
+// Módulo "Minha saúde" (histórico de saúde pessoal). Dados ficam só no aparelho: nada aqui é sincronizado.
+// ---------------------------------------------------------------------------------------------
+
+export type HealthEventType =
+  | 'consultation' // consulta
+  | 'vaccine'
+  | 'surgery'
+  | 'exam'
+  | 'procedure' // ex.: cateterismo, fisioterapia
+  | 'episode' // internação, queda, crise
+  | 'medication_started'
+  | 'medication_stopped'
+  | 'other';
+
+export const HEALTH_EVENT_TYPES: HealthEventType[] = [
+  'consultation', 'vaccine', 'surgery', 'exam', 'procedure', 'episode', 'medication_started', 'medication_stopped', 'other',
+];
+
+/** Como o evento entrou no histórico. Eventos derivados dos medicamentos não ficam gravados: são calculados. */
+export type HealthEventSource = 'manual' | 'medication' | 'photo';
+
+export interface HealthEvent {
+  id: string;
+  type: HealthEventType;
+  /** Dia do evento (data local). Sem hora: para a consulta médica o que importa é o dia. */
+  date: ISODate;
+  title: string;
+  /** Local, serviço ou profissional (texto livre). */
+  place: string;
+  note: string;
+  /** Medicamento relacionado, quando houver (ex.: "interrompeu Losartana"). */
+  medicationId: string | null;
+  source: HealthEventSource;
+  deletedAt: ISODateTime | null;
+  createdAt: ISODateTime;
+  updatedAt: ISODateTime;
+}
+
+export interface HealthAttachment {
+  id: string;
+  eventId: string;
+  /** Caminho local do arquivo (cópia dentro da pasta do app). */
+  uri: string;
+  caption: string;
+  createdAt: ISODateTime;
+}
+
+export interface RecordsSettings {
+  /** Módulo desligado por padrão: nenhuma tela do histórico aparece até a pessoa ligar. */
+  enabled: boolean;
+}
+
+export const DEFAULT_RECORDS_SETTINGS: RecordsSettings = { enabled: false };

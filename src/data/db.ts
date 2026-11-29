@@ -37,6 +37,8 @@ export async function wipeDatabase(): Promise<void> {
   const db = await getDb();
   await db.withTransactionAsync(async () => {
     await db.execAsync(`
+      DELETE FROM health_attachments;
+      DELETE FROM health_events;
       DELETE FROM reminder_responses;
       DELETE FROM sync_outbox;
       DELETE FROM emergency_contacts;

@@ -65,6 +65,7 @@ export async function loadDemoData(): Promise<void> {
     instructions: 'Exemplo fictício. Não é uma prescrição.',
     photoUri: null,
     active: true,
+    stopReason: '',
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
   };

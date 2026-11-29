@@ -96,4 +96,32 @@ export const MIGRATIONS: string[] = [
   `,
   // v2 — uso a cada N dias (ex.: de 14 em 14), contados a partir de start_date
   `ALTER TABLE medications ADD COLUMN interval_days INTEGER;`,
+  // v3 — módulo "Minha saúde": eventos de saúde, anexos e motivo da interrupção do medicamento. Só no aparelho.
+  `
+  CREATE TABLE IF NOT EXISTS health_events (
+    id TEXT PRIMARY KEY NOT NULL,
+    type TEXT NOT NULL,
+    date TEXT NOT NULL,
+    title TEXT NOT NULL DEFAULT '',
+    place TEXT NOT NULL DEFAULT '',
+    note TEXT NOT NULL DEFAULT '',
+    medication_id TEXT,
+    source TEXT NOT NULL DEFAULT 'manual',
+    deleted_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_health_events_date ON health_events(date);
+
+  CREATE TABLE IF NOT EXISTS health_attachments (
+    id TEXT PRIMARY KEY NOT NULL,
+    event_id TEXT NOT NULL REFERENCES health_events(id),
+    uri TEXT NOT NULL,
+    caption TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_health_attachments_event ON health_attachments(event_id);
+
+  ALTER TABLE medications ADD COLUMN stop_reason TEXT NOT NULL DEFAULT '';
+  `,
 ];
