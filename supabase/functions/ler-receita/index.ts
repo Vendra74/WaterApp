@@ -1,5 +1,7 @@
-// Edge Function (Deno) do Cuidar: lê uma foto de receita ou caixa de remédio e devolve um RASCUNHO
-// de cadastro em JSON. A chave da API fica aqui no servidor (secret ANTHROPIC_API_KEY), nunca no app.
+// Edge Function (Deno) do Cuidar: lê uma foto e devolve um RASCUNHO em JSON. Dois modos (`kind`):
+//  - "receita" (padrão): receita ou caixa de remédio → rascunho de cadastro de medicamento;
+//  - "documento": laudo, cartão de vacina, relatório de alta, atestado → rascunho de anotação em "Minha saúde".
+// A chave da API fica aqui no servidor (secret ANTHROPIC_API_KEY), nunca no app.
 //
 // Regras do produto que esta função garante:
 //  - só transcreve o que está escrito; nunca sugere dose, horário ou "compensar" dose;
@@ -55,6 +57,39 @@ const FORMATO = {
   },
 };
 
+// Modo "documento": transcreve um documento de saúde para uma anotação do histórico (tipo, data, título...).
+const SISTEMA_DOCUMENTO = (idioma: Idioma) => `Você transcreve informações de uma foto de documento de saúde (laudo de exame, cartão de vacina, relatório de alta, atestado, receita, pedido de exame, comprovante de consulta) para preencher o rascunho de uma anotação no histórico pessoal de saúde, que a pessoa vai conferir campo a campo. O documento pode estar em português ou em inglês.
+
+Regras obrigatórias:
+- Copie apenas o que está escrito na imagem. Não deduza, não complete e não corrija nada.
+- Nunca interprete resultados, nunca diga se um valor está normal ou alterado, nunca dê orientação de saúde.
+- "type": o tipo de acontecimento que o documento registra: "consultation" (consulta), "vaccine" (vacina), "surgery" (cirurgia), "exam" (exame ou laudo), "procedure" (procedimento como cateterismo, fisioterapia, endoscopia), "episode" (internação, pronto-socorro, atestado por doença), "other" (qualquer outro).
+- "date": a data do acontecimento (coleta, aplicação, consulta, cirurgia, internação) no formato "YYYY-MM-DD", SOMENTE se estiver escrita. Datas de impressão ou de validade não contam. Se houver várias datas de vacina, use a mais recente e avise em "notes".
+- "title": nome curto do que foi feito, como escrito (ex.: "Hemograma completo", "Vacina influenza", "Cateterismo cardíaco", "Consulta cardiologia").
+- "place": clínica, hospital, laboratório ou profissional, como escrito.
+- "summary": em até 4 frases, o que o documento registra (exames realizados, lote da vacina, procedimento descrito), sem valores de resultado e sem interpretação.
+- "readable": true se você identificou pelo menos o que o documento é; false caso contrário.
+- "notes": em uma ou duas frases, o que não ficou claro ou o que a pessoa deve conferir.
+- Escreva "summary" e "notes" ${idioma === 'en' ? 'em inglês (English)' : 'em português do Brasil'}. "title" e "place" copiam o texto da imagem como está, sem traduzir.`;
+
+const FORMATO_DOCUMENTO = {
+  type: 'json_schema' as const,
+  schema: {
+    type: 'object',
+    properties: {
+      type: { type: 'string', enum: ['consultation', 'vaccine', 'surgery', 'exam', 'procedure', 'episode', 'other'] },
+      date: { type: 'string' },
+      title: { type: 'string' },
+      place: { type: 'string' },
+      summary: { type: 'string' },
+      readable: { type: 'boolean' },
+      notes: { type: 'string' },
+    },
+    required: ['type', 'date', 'title', 'place', 'summary', 'readable', 'notes'],
+    additionalProperties: false,
+  },
+};
+
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -81,7 +116,7 @@ Deno.serve(async (req) => {
   const { count } = await admin.from('leituras_receita').select('*', { count: 'exact', head: true }).eq('user_id', userId).gte('created_at', since);
   if ((count ?? 0) >= LEITURAS_POR_DIA) return erro(429, 'daily_limit', 'limite diário de leituras atingido; tente amanhã');
 
-  let body: { imageBase64?: string; mediaType?: string; language?: string };
+  let body: { imageBase64?: string; mediaType?: string; language?: string; kind?: string };
   try {
     body = await req.json();
   } catch {
@@ -90,6 +125,7 @@ Deno.serve(async (req) => {
   const imageBase64 = body.imageBase64 ?? '';
   const mediaType = body.mediaType ?? 'image/jpeg';
   const idioma: Idioma = body.language === 'en' ? 'en' : 'pt-BR';
+  const documento = body.kind === 'documento';
   if (!imageBase64 || imageBase64.length > MAX_BASE64) return erro(400, 'image_too_large', 'imagem ausente ou grande demais');
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(mediaType)) return erro(400, 'image_format', 'formato de imagem não aceito');
 
@@ -100,14 +136,19 @@ Deno.serve(async (req) => {
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 2048,
-      output_config: { effort: 'low', format: FORMATO },
-      system: SISTEMA(idioma),
+      output_config: { effort: 'low', format: documento ? FORMATO_DOCUMENTO : FORMATO },
+      system: documento ? SISTEMA_DOCUMENTO(idioma) : SISTEMA(idioma),
       messages: [
         {
           role: 'user',
           content: [
             { type: 'image', source: { type: 'base64', media_type: mediaType as 'image/jpeg' | 'image/png' | 'image/webp', data: imageBase64 } },
-            { type: 'text', text: idioma === 'en' ? 'Transcribe the medication in this photo in the requested format.' : 'Transcreva o medicamento desta foto no formato pedido.' },
+            {
+              type: 'text',
+              text: documento
+                ? (idioma === 'en' ? 'Transcribe this health document in the requested format.' : 'Transcreva este documento de saúde no formato pedido.')
+                : (idioma === 'en' ? 'Transcribe the medication in this photo in the requested format.' : 'Transcreva o medicamento desta foto no formato pedido.'),
+            },
           ],
         },
       ],
