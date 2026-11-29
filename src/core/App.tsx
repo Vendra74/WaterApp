@@ -36,6 +36,9 @@ import { DataScreen } from '@/screens/more/DataScreen';
 import { ContentScreen } from '@/screens/more/ContentScreen';
 import { LanguageScreen } from '@/screens/more/LanguageScreen';
 import { MoreScreen } from '@/screens/more/MoreScreen';
+import { RecordsScreen } from '@/screens/records/RecordsScreen';
+import { RecordEventFormScreen } from '@/screens/records/RecordEventFormScreen';
+import { RecordEventDetailScreen } from '@/screens/records/RecordEventDetailScreen';
 
 configureNotificationHandler();
 
@@ -233,6 +236,9 @@ export default function App() {
             <Stack.Screen name="Data" component={DataScreen} options={{ title: s.data }} />
             <Stack.Screen name="Content" component={ContentScreen} options={{ title: s.content }} />
             <Stack.Screen name="Language" component={LanguageScreen} options={{ title: s.language }} />
+            <Stack.Screen name="Records" component={RecordsScreen} options={{ title: s.records }} />
+            <Stack.Screen name="RecordEventForm" component={RecordEventFormScreen} options={{ title: s.recordEvent }} />
+            <Stack.Screen name="RecordEventDetail" component={RecordEventDetailScreen} options={{ title: s.recordEvent }} />
           </Stack.Navigator>
         </NavigationContainer>
       </ThemeContext.Provider>

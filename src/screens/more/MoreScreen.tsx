@@ -29,6 +29,7 @@ export function MoreScreen() {
       {env.caregiverEnabled ? (
         <BigButton kind="secondary" icon="👥" label={m.caregiver(sync?.pending ?? 0)} onPress={() => nav.navigate('Caregiver')} />
       ) : null}
+      <BigButton kind="secondary" icon="🩺" label={m.records} onPress={() => nav.navigate('Records')} />
       <BigButton kind="secondary" icon="🔔" label={m.testNotifications} onPress={() => nav.navigate('NotificationTest')} />
       <BigButton kind="secondary" icon="📖" label={m.content} onPress={() => nav.navigate('Content')} />
       <BigButton kind="secondary" icon="🗂" label={m.data} onPress={() => nav.navigate('Data')} />
