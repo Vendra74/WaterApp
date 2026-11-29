@@ -29,6 +29,7 @@ export type RootStackParamList = {
   Records: undefined;
   RecordEventForm: { id?: string } | undefined;
   RecordEventDetail: { id: string };
+  HealthSummary: undefined;
 };
 
 declare global {

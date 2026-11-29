@@ -39,6 +39,7 @@ import { MoreScreen } from '@/screens/more/MoreScreen';
 import { RecordsScreen } from '@/screens/records/RecordsScreen';
 import { RecordEventFormScreen } from '@/screens/records/RecordEventFormScreen';
 import { RecordEventDetailScreen } from '@/screens/records/RecordEventDetailScreen';
+import { HealthSummaryScreen } from '@/screens/records/HealthSummaryScreen';
 
 configureNotificationHandler();
 
@@ -239,6 +240,7 @@ export default function App() {
             <Stack.Screen name="Records" component={RecordsScreen} options={{ title: s.records }} />
             <Stack.Screen name="RecordEventForm" component={RecordEventFormScreen} options={{ title: s.recordEvent }} />
             <Stack.Screen name="RecordEventDetail" component={RecordEventDetailScreen} options={{ title: s.recordEvent }} />
+            <Stack.Screen name="HealthSummary" component={HealthSummaryScreen} options={{ title: s.healthSummary }} />
           </Stack.Navigator>
         </NavigationContainer>
       </ThemeContext.Provider>

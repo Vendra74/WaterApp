@@ -89,6 +89,7 @@ export function RecordsScreen() {
 
   return (
     <Screen title={r.title} footer={<BigButton icon="＋" label={r.add} hint={r.addHint} onPress={() => nav.navigate('RecordEventForm')} />}>
+      <BigButton kind="secondary" icon="🩺" label={r.summary.button} hint={r.summary.buttonHint} onPress={() => nav.navigate('HealthSummary')} />
       <ChoiceGroup<Period>
         label={r.period}
         wrap
