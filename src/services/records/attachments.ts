@@ -29,6 +29,16 @@ export async function importAttachment(eventId: string, sourceUri: string, mimeT
   return { id, eventId, uri: dest.uri, caption, createdAt: new Date().toISOString() };
 }
 
+/** Grava um anexo vindo do backup (base64) na pasta do app e devolve a URI. Substitui se já existir. */
+export function writeAttachmentFromBase64(id: string, base64: string, mimeType: string): string {
+  const ext = mimeType === 'image/png' ? 'png' : mimeType === 'image/heic' ? 'heic' : mimeType === 'image/webp' ? 'webp' : 'jpg';
+  const dest = new File(attachmentsDir(), `${id}.${ext}`);
+  if (dest.exists) dest.delete();
+  dest.create();
+  dest.write(Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)));
+  return dest.uri;
+}
+
 /** Apaga o arquivo do anexo, se ainda existir (o registro no banco é apagado pelo chamador). */
 export function deleteAttachmentFile(uri: string): void {
   try {
