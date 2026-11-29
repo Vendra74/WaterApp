@@ -26,6 +26,9 @@ export type RootStackParamList = {
   Content: undefined;
   Contacts: undefined;
   Language: undefined;
+  Records: undefined;
+  RecordEventForm: { id?: string } | undefined;
+  RecordEventDetail: { id: string };
 };
 
 declare global {

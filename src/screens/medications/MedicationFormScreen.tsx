@@ -251,6 +251,9 @@ export function MedicationFormScreen() {
         {m.photoUri ? <BigButton kind="ghost" compact label={f.removePhoto} onPress={() => set({ photoUri: null })} /> : null}
       </View>
       <Toggle label={f.active} hint={f.activeHint} value={m.active} onChange={(v) => set({ active: v })} />
+      {!m.active || m.endDate ? (
+        <TextField label={f.stopReason} hint={f.stopReasonHint} value={m.stopReason} onChangeText={(v) => set({ stopReason: v })} />
+      ) : null}
       {error ? <Banner tone="warning">{error}</Banner> : null}
     </Screen>
   );
