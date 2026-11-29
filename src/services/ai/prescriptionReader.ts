@@ -30,9 +30,25 @@ export type ReadPrescriptionResult = { ok: true; draft: PrescriptionDraft } | { 
 
 export async function readPrescriptionPhoto(imageBase64: string, mediaType = 'image/jpeg'): Promise<ReadPrescriptionResult> {
   const s = strings().prescription;
+  if (!(await hasAiConsent())) return { ok: false, error: s.consentRequired };
+  const r = await invokeReader('receita', imageBase64, mediaType);
+  if (!r.ok) return r;
+  const draft = normalizePrescriptionDraft(r.draft);
+  if (!draft.readable) return { ok: false, error: draft.notes || s.notIdentified };
+  return { ok: true, draft };
+}
+
+/** Modo da Edge Function `ler-receita`: receita/caixa de remédio ou documento de saúde (Minha saúde). */
+export type ReaderKind = 'receita' | 'documento';
+
+/**
+ * Envia a foto à Edge Function e devolve o rascunho bruto (quem chama normaliza pelo domínio).
+ * O consentimento é verificado por quem chama: receita e documento têm autorizações separadas.
+ */
+export async function invokeReader(kind: ReaderKind, imageBase64: string, mediaType = 'image/jpeg'): Promise<{ ok: true; draft: unknown } | { ok: false; error: string }> {
+  const s = strings().prescription;
   const sb = getSupabaseForReading();
   if (!sb) return { ok: false, error: s.notConfigured };
-  if (!(await hasAiConsent())) return { ok: false, error: s.consentRequired };
 
   // Sessão: a existente (conta do cuidador) ou uma anônima só para autorizar a chamada.
   const { data: sessionData } = await sb.auth.getSession();
@@ -41,16 +57,14 @@ export async function readPrescriptionPhoto(imageBase64: string, mediaType = 'im
     if (error) return { ok: false, error: s.connectFailed };
   }
 
-  // `language` diz à função em que idioma escrever as observações ("notes"); a transcrição copia a receita como está.
-  const { data, error } = await sb.functions.invoke<ServerResponse>('ler-receita', { body: { imageBase64, mediaType, language: getLocale() } });
+  // `language` diz à função em que idioma escrever as observações ("notes"); a transcrição copia a imagem como está.
+  const { data, error } = await sb.functions.invoke<ServerResponse>('ler-receita', { body: { imageBase64, mediaType, language: getLocale(), kind } });
   if (error) {
     const detail = await describeInvokeError(error);
     return { ok: false, error: detail ?? s.readFailed };
   }
   if (!data || data.error) return { ok: false, error: data ? localizeServerError(data) : s.emptyResponse };
-  const draft = normalizePrescriptionDraft(data.draft);
-  if (!draft.readable) return { ok: false, error: draft.notes || s.notIdentified };
-  return { ok: true, draft };
+  return { ok: true, draft: data.draft };
 }
 
 interface ServerResponse {

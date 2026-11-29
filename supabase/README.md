@@ -57,3 +57,10 @@ como está (em português ou inglês); só as observações (`notes`) saem no id
 com `code` estável (`daily_limit`, `image_too_large`, `image_format`, `refused`, `busy`, `read_failed`),
 que o app traduz, além da mensagem `error` em português para apps antigos. Depois de mudar a função,
 rode `npx supabase functions deploy ler-receita` de novo.
+
+### Modo "documento" (módulo Minha saúde)
+
+A mesma função aceita `kind: "documento"` no corpo: a foto de um laudo, cartão de vacina, relatório de
+alta ou atestado volta como rascunho de anotação (`type`, `date`, `title`, `place`, `summary`, `readable`,
+`notes`), sem interpretar resultados. Mesmo limite diário, mesma sessão anônima, imagem igualmente
+descartada. O app pede um consentimento próprio para documentos de saúde (Mais → Meus dados).

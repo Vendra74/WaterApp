@@ -11,6 +11,7 @@ import { deleteAllLocalData, exportAllData } from '@/services/export/dataExport'
 import { deleteRemoteData } from '@/services/sync/careService';
 import { loadDemoData } from '@/services/demo/demoData';
 import { hasAiConsent, isPrescriptionReadingAvailable, setAiConsent } from '@/services/ai/prescriptionReader';
+import { hasDocumentConsent, setDocumentConsent } from '@/services/ai/documentReader';
 import { env } from '@/config/env';
 import { APP_NAME } from '@/config/branding';
 import { strings } from '@/i18n';
@@ -20,11 +21,15 @@ export function DataScreen() {
   const { demoMode, sync, refresh, reschedule } = useAppStore();
   const [msg, setMsg] = useState<string | null>(null);
   const [aiConsent, setAiConsentState] = useState(false);
+  const [docConsent, setDocConsentState] = useState(false);
   const s = strings();
   const d = s.data;
   const canRead = isPrescriptionReadingAvailable();
   useEffect(() => {
-    if (canRead) void hasAiConsent().then(setAiConsentState);
+    if (canRead) {
+      void hasAiConsent().then(setAiConsentState);
+      void hasDocumentConsent().then(setDocConsentState);
+    }
   }, [canRead]);
 
   const exportData = async () => {
@@ -68,6 +73,12 @@ export function DataScreen() {
             hint={d.photoConsentHint(APP_NAME)}
             value={aiConsent}
             onChange={(v) => { setAiConsentState(v); void setAiConsent(v); }}
+          />
+          <Toggle
+            label={d.documentConsent}
+            hint={d.documentConsentHint(APP_NAME)}
+            value={docConsent}
+            onChange={(v) => { setDocConsentState(v); void setDocumentConsent(v); }}
           />
         </Card>
       ) : null}

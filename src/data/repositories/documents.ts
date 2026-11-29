@@ -36,3 +36,5 @@ export const DOC_LANGUAGE = 'language';
 export const DOC_LAST_NOTIFICATION_RESPONSE = 'last_notification_response';
 /** Módulo “Minha saúde”: { enabled } ou ausente (= desligado). Ver `RecordsSettings`. */
 export const DOC_RECORDS_SETTINGS = 'records_settings';
+/** Consentimento para enviar fotos de documentos de saúde (laudos, vacinas) ao serviço de leitura: { acceptedAt } ou ausente. */
+export const DOC_AI_CONSENT_DOCUMENTS = 'ai_consent_documents';
