@@ -13,15 +13,15 @@
 <body>
   <p class="lang"><a href="../privacidade.html">Português (Brasil)</a> · English</p>
   <h1>Cuidar Privacy Policy</h1>
-  <p class="meta">Last updated: October 7, 2026.</p>
+  <p class="meta">Last updated: December 3, 2026.</p>
 
   <p>Cuidar is a hydration and medication reminder app for iPhone and Android. This policy explains what information the app keeps, where it is kept, what leaves your device and only when you choose to, and what your rights are.</p>
 
   <h2>Summary</h2>
   <ul>
-    <li>Everything you log stays <strong>on your device only</strong>.</li>
+    <li>Everything you log stays <strong>on your device only</strong>, including the optional health history (My health).</li>
     <li>Cuidar <strong>does not require an account</strong>, <strong>does not collect data</strong> for the developer, <strong>has no ads</strong> and no usage analytics.</li>
-    <li>The only optional feature that sends anything out is <strong>prescription reading from a photo</strong>: the photo is sent for transcription only after you allow it, and it is not stored.</li>
+    <li>The only optional feature that sends anything out is <strong>reading a prescription or a health document from a photo</strong> (a test result, a vaccination card, a visit report): the photo is sent for transcription only after you allow it, and it is not stored.</li>
     <li>You can delete all your data at any time, inside the app.</li>
   </ul>
 
@@ -33,24 +33,34 @@
     <li>water logs and reminder settings;</li>
     <li>contacts you chose for the “I need help” button;</li>
     <li>photos of a medication box or prescription, if you choose to attach them;</li>
+    <li>if you turn on <em>My health</em> (off by default): the entries of your health history (visits, vaccines, surgeries, tests, procedures, episodes), with date, place, notes and the document photos you attach, plus the reason you stopped a medication, if you choose to record it;</li>
     <li>accessibility preferences (text size, read aloud).</li>
   </ul>
-  <p>This information is not sent to the developer or to third parties. It is removed when you use <em>More → My data → Delete everything</em> or when you uninstall the app.</p>
+  <p>This information is not sent to the developer or to third parties (the only exception is the photo reading described below). It is removed when you use <em>More → My data → Delete everything</em> or when you uninstall the app.</p>
 
-  <h2>Prescription reading from a photo (optional)</h2>
-  <p>When adding a medication, you can take a photo of the prescription or the box so the form is filled in as a draft. This only happens after you give permission in the app, and you can withdraw it at any time in <em>More → My data</em>. When you use it:</p>
+  <h2>Reading a prescription or document from a photo (optional)</h2>
+  <p>When adding a medication, you can take a photo of the prescription or the box so the form is filled in as a draft. In <em>My health</em>, you can take a photo of a document (a test result, a vaccination card, a visit or surgery report) so the entry is filled in as a draft. Each of these features only works after you give permission in the app (one permission for prescriptions and another for health documents), and you can withdraw it at any time in <em>More → My data</em>. When you use them:</p>
   <ul>
     <li>the photo is sent to the Cuidar server (hosted on Supabase) and from there to the artificial-intelligence service that transcribes it (Anthropic's API);</li>
     <li>the photo is used only for that transcription and is <strong>not stored</strong> on the server or by the developer;</li>
+    <li>the server does not keep the content of the document either; the result is a draft stored only on your device, and only after you confirm it;</li>
     <li>the server records only an anonymous identifier and the date of each reading, to limit the number of readings per day; it does not keep the image, the medication name or any health information;</li>
     <li>the result is a draft that you check before saving; nothing is saved automatically.</li>
   </ul>
-  <p>If you never use this feature, nothing leaves your device.</p>
+  <p>If you never use these features, nothing leaves your device.</p>
+
+  <h2>My health (optional)</h2>
+  <p><em>My health</em> is a personal history of visits, vaccines, surgeries, tests, procedures and episodes. It is off by default and only works if you turn it on in <em>More → My health</em>. It is a record you keep for yourself: the app does not interpret documents, does not diagnose and does not suggest treatment. Everything you enter, including attached photos, stays <strong>on your device only</strong>; nothing is sent over the internet (the only exception is the document reading described above, which depends on your permission each time).</p>
+  <ul>
+    <li><strong>Show to your doctor and PDF:</strong> the summary and the PDF file are generated on the device. They only leave it if you choose to share them (for example by message or e-mail) through the system share sheet.</li>
+    <li><strong>Backup file:</strong> in <em>More → My data</em> you can create a backup file with all your data, including the health history and attached photos, and restore it later on this or another device. The file is created on the device and stays in your hands; Cuidar does not send it anywhere. Keep it safe, since the app does not encrypt it.</li>
+    <li><strong>Deleting:</strong> each entry can be deleted on its own, and <em>More → My data → Delete everything</em> also removes the health history and attached photos.</li>
+  </ul>
 
   <h2>System permissions</h2>
   <ul>
     <li><strong>Notifications:</strong> used only for the reminders you set up. Notifications are generated on the device itself.</li>
-    <li><strong>Camera and photos:</strong> used only if you want to attach an image to a medication or read a prescription from a photo. The attached image stays on the device.</li>
+    <li><strong>Camera and photos:</strong> used only if you want to attach an image to a medication or to a health entry, or read a prescription or a document from a photo. The attached image stays on the device.</li>
     <li><strong>Exact alarms (Android):</strong> make sure the reminder arrives at the time you set.</li>
     <li><strong>Phone:</strong> the “I need help” button opens the dialer with the chosen contact; the app does not place calls on its own and does not access your call history.</li>
   </ul>

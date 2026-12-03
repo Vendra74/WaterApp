@@ -34,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ...config,
     name: APP_DISPLAY_NAME,
     slug: APP_SLUG,
-    version: '1.2.0',
+    version: '1.3.0',
     orientation: 'portrait',
     icon: './assets/icon.png',
     scheme: APP_SLUG,
@@ -45,7 +45,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       bundleIdentifier: BUNDLE_ID,
       // Número do build enviado ao App Store Connect/TestFlight. Cada envio precisa de um número maior
       // que o anterior (a `version` pode continuar igual). Ver docs/TESTFLIGHT.md.
-      buildNumber: '10',
+      buildNumber: '11',
       // iPad desligado na primeira versão da loja: o layout nunca foi validado em tablet e a Apple
       // exigiria capturas de iPad na ficha (ver docs/APP-STORE.md).
       supportsTablet: false,
@@ -54,9 +54,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         // pergunta sobre exportação de criptografia a cada build enviado.
         ITSAppUsesNonExemptEncryption: false,
         NSCameraUsageDescription:
-          'A câmera é usada apenas para fotografar a embalagem ou a receita de um medicamento, se você quiser.',
+          'A câmera é usada apenas para fotografar a embalagem ou a receita de um medicamento, ou um documento de saúde seu (exame, vacina, consulta), se você quiser.',
         NSPhotoLibraryUsageDescription:
-          'O acesso às fotos é usado apenas para anexar uma imagem da embalagem ou da receita de um medicamento.',
+          'O acesso às fotos é usado apenas para anexar uma imagem da embalagem ou da receita de um medicamento, ou de um documento de saúde seu.',
         UIBackgroundModes: ['fetch', 'processing'],
       },
       entitlements: {
@@ -69,7 +69,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       package: BUNDLE_ID,
       // Número do build enviado ao Play Console. Cada AAB enviado precisa de um número maior que o
       // anterior (a `version` pode continuar igual). Ver docs/PLAY-STORE.md.
-      versionCode: 4,
+      versionCode: 5,
       adaptiveIcon: {
         backgroundColor: '#0B5FA5',
         foregroundImage: './assets/android-icon-foreground.png',

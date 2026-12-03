@@ -9,7 +9,11 @@ só para incluir a leitura por foto, foi enviada à revisão em 13/10/2026; a Ap
 numa versão já aprovada, por isso o `version` sobe. A próxima é a **1.1.2 (build 9)**: corrige a roleta
 de horário do iOS, que ficava escondida atrás do botão “Próximo” na avaliação, e os botões do lembrete
 (“Bebi”, “Tomei”, “Lembrar depois”) passam a registrar sem abrir o app. O build 8 (só a roleta) foi
-enviado em 14/10/2026 e substituído pelo 9 antes da revisão.
+enviado em 14/10/2026 e substituído pelo 9 antes da revisão. A 1.2.0 (build 10) trouxe “A cada X dias”.
+A **1.3.0 (build 11)** adiciona o módulo opcional **Minha saúde** (histórico de consultas, vacinas,
+cirurgias, exames, procedimentos e episódios; leitura de documentos por foto; “Mostrar ao médico” com PDF;
+backup e restauração em arquivo). Tudo do módulo fica só no aparelho; só a leitura por foto sai dele, com
+consentimento próprio. Na ficha, use “histórico de saúde”, nunca “prontuário eletrônico” ou “diagnóstico”.
 O build 5 foi rejeitado pela Apple (2.1.0, crash na abertura em iPadOS 27): compilado com o Xcode 27 sem
 adotar o ciclo de vida por cenas (UIScene). Corrigido com `expo-build-properties` → `ios.enableSceneSupport`
 em `app.config.ts`; ver [TESTFLIGHT.md](TESTFLIGHT.md).
@@ -77,16 +81,35 @@ FEITO PARA SER FÁCIL
 • Leitura em voz alta da tela Hoje.
 • Botão “Preciso de ajuda” que liga para os contatos que você escolher.
 
+MINHA SAÚDE (OPCIONAL)
+• Se quiser, ative um histórico pessoal de saúde: consultas, vacinas, cirurgias, exames, procedimentos e episódios, numa linha do tempo por mês.
+• Fotografe um exame, cartão de vacina ou relatório e o app preenche um rascunho da anotação, que você confere antes de salvar.
+• Os medicamentos cadastrados entram sozinhos na linha do tempo, com as datas em que começaram e em que foram interrompidos.
+• “Mostrar ao médico”: um resumo com os remédios em uso e o histórico do período, para a consulta, com PDF para compartilhar.
+• Backup em arquivo e restauração, para trocar de aparelho sem perder nada.
+• Fica desligado por padrão e tudo fica só no seu aparelho.
+
 PRIVACIDADE
 • Não precisa criar conta.
 • Todos os dados ficam no seu aparelho. Nada é enviado ao desenvolvedor.
-• A leitura por foto, opcional, envia a foto só para transcrição, depois que você autoriza, e não a guarda.
+• A leitura por foto (receita ou documento), opcional, envia a foto só para transcrição, depois que você autoriza, e não a guarda.
 • Sem anúncios.
 
 O Cuidar é uma ferramenta de apoio à rotina. Não faz diagnóstico, não prescreve, não calcula doses nem metas e não substitui a orientação de profissionais de saúde. Não é um serviço de emergência.
 ```
 
-### Novidades desta versão (1.2.0)
+### Novidades desta versão (1.3.0)
+
+```
+• Minha saúde (opcional, em Mais): guarde consultas, vacinas, cirurgias, exames, procedimentos e episódios numa linha do tempo. Tudo fica só no seu aparelho.
+• Preencha uma anotação pela foto de um exame, cartão de vacina ou relatório, como um rascunho que você confere.
+• Os medicamentos entram sozinhos na linha do tempo, com início e interrupção (e o motivo, se você anotar).
+• “Mostrar ao médico”: resumo para a consulta, com PDF para compartilhar.
+• Backup em arquivo e restauração em Mais → Meus dados.
+• Correções e textos revisados.
+```
+
+Texto da 1.2.0 (build 10), para referência:
 
 ```
 • Remédio que não é todo dia: escolha “A cada X dias” (ex.: de 14 em 14 dias) e a data da primeira dose. Os lembretes seguem só esses dias.
@@ -168,16 +191,35 @@ MADE TO BE EASY
 • Read aloud on the Today screen.
 • “I need help” button that calls the contacts you choose.
 
+MY HEALTH (OPTIONAL)
+• If you want, turn on a personal health history: visits, vaccines, surgeries, tests, procedures and episodes, in a timeline by month.
+• Take a photo of a test result, vaccination card or report and the app fills in a draft entry, which you check before saving.
+• Your medications join the timeline on their own, with the dates they started and were stopped.
+• “Show to your doctor”: a summary with current medications and the period's history for your visit, with a PDF to share.
+• Backup file and restore, to change devices without losing anything.
+• Off by default, and everything stays on your device only.
+
 PRIVACY
 • No account needed.
 • All your data stays on your device. Nothing is sent to the developer.
-• The optional photo reading sends the photo for transcription only when you allow it, and does not store it.
+• The optional photo reading (prescription or document) sends the photo for transcription only when you allow it, and does not store it.
 • No ads.
 
 Cuidar is a tool to support your routine. It does not diagnose, prescribe, calculate doses or goals, and does not replace guidance from health professionals. It is not an emergency service.
 ```
 
-### What's New in This Version (1.2.0)
+### What's New in This Version (1.3.0)
+
+```
+• My health (optional, in More): keep visits, vaccines, surgeries, tests, procedures and episodes in a timeline. Everything stays on your device only.
+• Fill in an entry from a photo of a test result, vaccination card or report, as a draft you check.
+• Your medications join the timeline on their own, with start and stop dates (and the reason, if you note it).
+• “Show to your doctor”: a summary for your visit, with a PDF to share.
+• Backup file and restore in More → My data.
+• Fixes and revised texts.
+```
+
+Text for 1.2.0 (build 10), for reference:
 
 ```
 • Medication that is not daily: choose “Every X days” (e.g. every 14 days) and the date of the first dose. Reminders follow only those days.
@@ -208,7 +250,7 @@ Mais → Idioma e tire a mesma sequência da seção abaixo.
 ### Notas para a revisão em inglês (App Review Information → Notes)
 
 ```
-Cuidar is a hydration and medication reminder app. No login is required; every feature works locally on the device and reminders use local notifications. The app does not diagnose, prescribe or calculate doses or goals; times and amounts are always entered by the person. To test: finish the initial questions, add a medication with a time a few minutes ahead and allow notifications. The Time Sensitive Notifications entitlement is used only for the medication reminder, so it sounds even in Focus mode; the water reminder does not use that level. The optional "Fill in from a photo" feature sends the photo to our server and to Anthropic's API for transcription only after the user consents; the image is not stored.
+Cuidar is a hydration and medication reminder app. No login is required; every feature works locally on the device and reminders use local notifications. The app does not diagnose, prescribe or calculate doses or goals; times and amounts are always entered by the person. To test: finish the initial questions, add a medication with a time a few minutes ahead and allow notifications. The Time Sensitive Notifications entitlement is used only for the medication reminder, so it sounds even in Focus mode; the water reminder does not use that level. The optional "Fill in from a photo" features (prescription, and health documents in the optional My health module) send the photo to our server and to Anthropic's API for transcription only after the user consents; the image is not stored. The My health module is a personal health history kept on the device only (off by default, More → My health); it does not interpret documents or give any medical advice, and its "Show to your doctor" summary and PDF are generated on the device.
 ```
 
 ## Capturas de tela
@@ -246,6 +288,10 @@ build enviado):
 - Nenhuma outra categoria (sem conta, sem análise de uso, sem anúncios). Se a Apple perguntar por
   “Informações de saúde”, a resposta continua “não”: o conteúdo da foto não é guardado nem
   vinculado à pessoa; só ficam um identificador anônimo e a data da leitura.
+- **1.3.0 (Minha saúde):** as respostas não mudam. O histórico de saúde, as fotos anexadas, o PDF e o
+  backup ficam só no aparelho (nada passa pelo desenvolvedor). A leitura de documentos por foto é o mesmo
+  fluxo da receita (Fotos → Funcionalidade do app, não vinculadas, sem rastreamento), com consentimento
+  próprio em Mais → Meus dados.
 - A política de privacidade (PT e EN) já descreve esse envio; as respostas equivalentes da Play estão em
   [PLAY-STORE.md](PLAY-STORE.md).
 - Se uma versão futura ativar o compartilhamento com cuidador (Supabase), refaça o questionário de
@@ -258,7 +304,7 @@ build enviado):
 - **Notas (colar):**
 
 ```
-O Cuidar é um app de lembretes de hidratação e de medicamentos. Não exige login; todos os recursos funcionam localmente no aparelho e os lembretes usam notificações locais. O app não faz diagnóstico, não prescreve nem calcula doses ou metas; os horários e quantidades são sempre informados pela própria pessoa. Para testar: conclua a avaliação inicial, cadastre um medicamento com horário próximo e permita as notificações. O entitlement de Time Sensitive Notifications é usado só para o lembrete de medicamento, para que ele toque mesmo no Modo Foco; o lembrete de água não usa esse nível. O recurso opcional "Preencher pela foto" envia a foto ao nosso servidor e à API da Anthropic só para transcrição, depois do consentimento da pessoa; a imagem não é guardada.
+O Cuidar é um app de lembretes de hidratação e de medicamentos. Não exige login; todos os recursos funcionam localmente no aparelho e os lembretes usam notificações locais. O app não faz diagnóstico, não prescreve nem calcula doses ou metas; os horários e quantidades são sempre informados pela própria pessoa. Para testar: conclua a avaliação inicial, cadastre um medicamento com horário próximo e permita as notificações. O entitlement de Time Sensitive Notifications é usado só para o lembrete de medicamento, para que ele toque mesmo no Modo Foco; o lembrete de água não usa esse nível. Os recursos opcionais "Preencher pela foto" (receita, e documentos de saúde no módulo opcional Minha saúde) enviam a foto ao nosso servidor e à API da Anthropic só para transcrição, depois do consentimento da pessoa; a imagem não é guardada. O módulo Minha saúde é um histórico pessoal de saúde guardado só no aparelho (desligado por padrão, Mais → Minha saúde); não interpreta documentos nem dá orientação médica, e o resumo "Mostrar ao médico" e o PDF são gerados no aparelho.
 ```
 
 ## Distribuição não listada (opcional)
@@ -297,12 +343,13 @@ Quem já tem o app recebe a versão nova pela App Store (automático, se a pesso
 automáticas ligadas). O fluxo, a cada versão:
 
 1. **No código:** suba `version` em `app.config.ts` (e em `package.json`) e `ios.buildNumber` para um
-   número ainda não usado no App Store Connect. A 1.1.0 usa o build 6 (o 4 foi um build local do Xcode; o 5 foi rejeitado, ver o topo); a 1.1.1 usa o 7; a 1.1.2 usa o 9 (o 8 foi enviado e trocado pelo 9 antes da revisão); a 1.2.0 usa o 10. Uma versão já aprovada não aceita build novo: para corrigir algo depois da aprovação, suba o `version` (ex.: 1.1.1).
+   número ainda não usado no App Store Connect. A 1.1.0 usa o build 6 (o 4 foi um build local do Xcode; o 5 foi rejeitado, ver o topo); a 1.1.1 usa o 7; a 1.1.2 usa o 9 (o 8 foi enviado e trocado pelo 9 antes da revisão); a 1.2.0 usa o 10; a 1.3.0 usa o 11. Uma versão já aprovada não aceita build novo: para corrigir algo depois da aprovação, suba o `version` (ex.: 1.1.1).
 2. **Build no Mac:** gere o archive a partir da `main` (ver [TESTFLIGHT.md](TESTFLIGHT.md)) e envie ao
    App Store Connect. O build aparece em TestFlight em alguns minutos, depois de processar. Se o
    build for feito num clone novo, copie antes o `.env` do projeto para ele: sem as credenciais do
    Supabase a leitura por foto fica fora do app (o build 5 saiu assim). Confira no TestFlight, antes
-   de enviar para revisão, que Medicamentos → Novo mostra “Preencher pela foto”.
+   de enviar para revisão, que Medicamentos → Novo mostra “Preencher pela foto” e que, com Minha saúde
+   ativado, Anotar mostra “Preencher pela foto do documento”.
 3. **No App Store Connect:** em **Distribuição → iOS App**, clique em **+** ao lado de “iOS App” e
    informe a versão (`1.1.0`). A ficha nova copia os textos da anterior; cole as “Novidades desta
    versão” acima e revise a descrição (ela ganhou os itens da foto). Adicione a localização

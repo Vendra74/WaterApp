@@ -95,8 +95,8 @@ npx eas-cli@latest build --local --profile production --platform android --outpu
   `mapping.txt` à parte; ele também fica em `android/app/build/outputs/mapping/release/` após o build.
   Por causa do R8, teste o AAB num aparelho real (teste interno) antes de promover: um recurso que
   funcione no build de desenvolvimento e falhe só na loja pede uma regra em `extraProguardRules`.
-- Cada envio novo precisa de `android.versionCode` maior em `app.config.ts` (hoje `3`); a `version`
-  (`0.1.0`) só muda quando quiser mostrar uma versão nova na ficha.
+- Cada envio novo precisa de `android.versionCode` maior em `app.config.ts` (hoje `5`, da 1.3.0); a
+  `version` só muda quando quiser mostrar uma versão nova na ficha.
 - Antes de enviar, instale o AAB no Motorola com `bundletool` (`build-apks --connected-device` e
   `install-apks`) ou, mais simples, suba o AAB num teste interno e instale pela Play Store.
 
@@ -149,9 +149,17 @@ FEITO PARA SER FÁCIL
 • Leitura em voz alta da tela Hoje.
 • Botão “Preciso de ajuda” que liga para os contatos que você escolher.
 
+MINHA SAÚDE (OPCIONAL)
+• Se quiser, ative um histórico pessoal de saúde: consultas, vacinas, cirurgias, exames, procedimentos e episódios, numa linha do tempo por mês.
+• Fotografe um exame, cartão de vacina ou relatório e o app preenche um rascunho da anotação, que você confere antes de salvar.
+• Os medicamentos cadastrados entram sozinhos na linha do tempo, com as datas em que começaram e em que foram interrompidos.
+• “Mostrar ao médico”: um resumo com os remédios em uso e o histórico do período, para a consulta, com PDF para compartilhar.
+• Backup em arquivo e restauração, para trocar de aparelho sem perder nada.
+• Fica desligado por padrão e tudo fica só no seu aparelho.
+
 PRIVACIDADE
 • Não precisa criar conta.
-• Seus registros ficam no seu aparelho. Só a foto de receita que você autorizar ler é enviada para leitura, e não fica guardada.
+• Seus registros ficam no seu aparelho. Só a foto de receita ou de documento que você autorizar ler é enviada para leitura, e não fica guardada.
 • Sem anúncios.
 
 O Cuidar é uma ferramenta de apoio à rotina. Não faz diagnóstico, não prescreve, não calcula doses nem metas e não substitui a orientação de profissionais de saúde. Não é um serviço de emergência.
@@ -193,8 +201,8 @@ Capturas de tablet (7" e 10") só são exigidas se o app for declarado como otim
 
 | Tipo | Coletado | Compartilhado | Obrigatório | Finalidade |
 |---|---|---|---|---|
-| Fotos e vídeos → Fotos | Sim, só quando a pessoa envia uma receita para leitura | Sim, com o provedor de IA que faz a leitura | Opcional | Funcionalidade do app |
-| Informações de saúde | Não é coletado: horários, doses e registros ficam só no aparelho | Não | — | — |
+| Fotos e vídeos → Fotos | Sim, só quando a pessoa envia uma receita ou um documento de saúde para leitura | Sim, com o provedor de IA que faz a leitura | Opcional | Funcionalidade do app |
+| Informações de saúde | Não é coletado: horários, doses, registros e o histórico de Minha saúde (anotações, fotos anexadas, PDF, backup) ficam só no aparelho | Não | — | — |
 | IDs do dispositivo ou outros | Sim: identificador anônimo criado pelo app, só para contar leituras | Não | Opcional | Funcionalidade, prevenção de abuso |
 
 Nenhum dado é usado para publicidade, análise ou personalização. A foto é processada e descartada:
